@@ -47,9 +47,6 @@ export default function Puzzle({
           <Tile key={idx} color={moves[idx] ?? null} />
         ))}
       </GameBoard>
-      <p className="sr-only" aria-live="polite" data-testid="announcer">
-        {`Current color ${currentColor.describe()}. Target color ${targetColor.describe()}. ${MAX_MOVES - moves.length} moves left.`}
-      </p>
       {import.meta.env.DEV && <DebugOverlay colors={[currentColor, targetColor]} />}
       <GameToolbar
         moveCount={moves.length}

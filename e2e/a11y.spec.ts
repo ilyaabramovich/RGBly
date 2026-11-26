@@ -78,6 +78,16 @@ test("the board reports its colors and remaining moves to a screen reader", asyn
   await expect(live).toHaveText(new RegExp(`${MAX_MOVES - 1} moves left\\.$`));
 });
 
+test("switching mode is announced by the same live region", async ({ page }) => {
+  // A freshly mounted live region stays silent, so the board change must reuse the old node.
+  await announcer(page).evaluate((node) => node.setAttribute("data-original", ""));
+  const daily = await announcer(page).textContent();
+
+  await button(page, "Free play").click();
+
+  await expect(page.locator("[data-testid=announcer][data-original]")).not.toHaveText(daily!);
+});
+
 test("the controls are reached and fired from the keyboard", async ({ page }) => {
   const focused: (string | null)[] = [];
 

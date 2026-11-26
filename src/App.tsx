@@ -5,6 +5,7 @@ import type { GameMode } from "./game";
 
 import Header from "./components/Header";
 import Puzzle from "./components/Puzzle";
+import { MAX_MOVES } from "./config";
 import { Game } from "./game";
 
 type Session = { game: Game; moves: Color[] };
@@ -48,6 +49,10 @@ function App() {
           onNewPuzzle={mode === "free" ? newPuzzle : undefined}
         />
       </main>
+      {/* Lives outside the keyed Puzzle so it persists and announces mode switches and new puzzles. */}
+      <p className="sr-only" aria-live="polite" data-testid="announcer">
+        {`Current color ${(moves.at(-1) ?? game.initialColor).describe()}. Target color ${game.targetColor.describe()}. ${MAX_MOVES - moves.length} moves left.`}
+      </p>
       <footer>
         <small>
           Made by <a href="https://github.com/ilyaabramovich">@ilyabramovich</a>
