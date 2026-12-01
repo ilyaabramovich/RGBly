@@ -4,10 +4,9 @@ type ControlTileProps = {
   color: Color;
   label: string;
   onClick: (color: Color) => void;
-  children: React.ReactNode;
 };
 
-export default function ControlTile({ color, label, onClick, children }: ControlTileProps) {
+export default function ControlTile({ color, label, onClick }: ControlTileProps) {
   return (
     <button
       type="button"
@@ -15,10 +14,8 @@ export default function ControlTile({ color, label, onClick, children }: Control
       onClick={() => {
         onClick(color);
       }}
-      className="aspect-square cursor-pointer text-2xl leading-none font-bold focus-visible:outline-2 focus-visible:outline-offset-2"
-      style={{ backgroundColor: color.toString(), color: color.contrasting().toString() }}
-    >
-      {children}
-    </button>
+      className="aspect-square cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black motion-safe:active:scale-95"
+      style={{ backgroundColor: color.toString() }}
+    />
   );
 }
