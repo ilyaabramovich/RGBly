@@ -55,7 +55,7 @@ function App() {
       </p>
       <footer>
         <small>
-          Made by <a href="https://github.com/ilyaabramovich">@ilyabramovich</a>
+          Made by <a href="https://github.com/ilyaabramovich">@ilyaabramovich</a>
         </small>
       </footer>
     </div>
