@@ -44,7 +44,7 @@ export default function Puzzle({
     <div className="flex w-full flex-col gap-4">
       <GameBoard from={initialColor} to={targetColor} status={status}>
         {Array.from({ length: MAX_MOVES }, (_, idx) => (
-          <Tile key={idx} color={moves[idx] ?? null} />
+          <Tile key={idx} color={moves[idx] ?? null} isNext={idx === moves.length} />
         ))}
       </GameBoard>
       {import.meta.env.DEV && <DebugOverlay colors={[currentColor, targetColor]} />}

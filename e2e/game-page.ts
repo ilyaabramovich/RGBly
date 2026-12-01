@@ -21,8 +21,8 @@ export function status(page: Page) {
   return page.getByTestId("game-status");
 }
 
-export function moveCounter(page: Page) {
-  return page.getByTestId("move-counter");
+export function emptySlots(page: Page) {
+  return page.getByLabel("Empty tile", { exact: true });
 }
 
 export function announcer(page: Page) {

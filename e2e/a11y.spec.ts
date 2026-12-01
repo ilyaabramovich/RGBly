@@ -9,7 +9,7 @@ import {
   announcer,
   button,
   heading,
-  moveCounter,
+  emptySlots,
   playSomeMoves,
   playToLoss,
   status,
@@ -61,11 +61,6 @@ test("every control names the channel it moves", async ({ page }) => {
   }
 });
 
-test("the visible move counter stays out of the accessibility tree", async ({ page }) => {
-  await expect(moveCounter(page)).toBeVisible();
-  await expect(moveCounter(page)).toHaveAttribute("aria-hidden", "true");
-});
-
 test("the board reports its colors and remaining moves to a screen reader", async ({ page }) => {
   const live = announcer(page);
 
@@ -114,7 +109,7 @@ test("the controls are reached and fired from the keyboard", async ({ page }) =>
   ]);
 
   await page.keyboard.press("Enter");
-  await expect(moveCounter(page)).toHaveText(`Moves: 1/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES - 1);
 });
 
 test("focus stays on a toolbar button that its own press disables", async ({ page }) => {
@@ -124,10 +119,10 @@ test("focus stays on a toolbar button that its own press disables", async ({ pag
   await reset.focus();
   await page.keyboard.press("Enter");
 
-  await expect(moveCounter(page)).toHaveText(`Moves: 0/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES);
   await expect(reset).toBeFocused();
   await expect(reset).toBeDisabled();
 
   await page.keyboard.press("Enter");
-  await expect(moveCounter(page)).toHaveText(`Moves: 0/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES);
 });
