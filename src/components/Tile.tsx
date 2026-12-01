@@ -2,9 +2,13 @@ import { memo } from "react";
 
 import type { Color } from "../color";
 
+type TileProps = { color: Color | null; isNext?: boolean; previewColor?: Color | null };
+
 // The color square grows out of the empty-slot marker on a move and shrinks back into it on undo.
-export default memo(function Tile({ color, isNext }: { color: Color | null; isNext?: boolean }) {
+// A previewed move shows at half size, so it never reads as a move already made.
+export default memo(function Tile({ color, isNext, previewColor }: TileProps) {
   const formattedColor = color?.toString();
+  const fill = formattedColor ?? previewColor?.toString();
 
   return (
     <li
@@ -14,9 +18,11 @@ export default memo(function Tile({ color, isNext }: { color: Color | null; isNe
       className={`grid place-items-center after:transition-all after:duration-200 after:ease-out motion-reduce:after:transition-none ${
         formattedColor
           ? "after:size-full after:bg-(--tile)"
-          : "after:size-2 after:bg-gray-400 aria-[current]:after:size-3 aria-[current]:after:bg-black"
+          : fill
+            ? "after:size-1/2 after:bg-(--tile)"
+            : "after:size-2 after:bg-black/15 aria-[current]:after:size-3 aria-[current]:after:bg-black"
       }`}
-      style={formattedColor ? ({ "--tile": formattedColor } as React.CSSProperties) : undefined}
+      style={fill ? ({ "--tile": fill } as React.CSSProperties) : undefined}
     />
   );
 });

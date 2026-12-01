@@ -1,16 +1,18 @@
 import type { Color } from "../color";
+import type { Control } from "../controls";
 
 import { CHANNELS } from "../color";
-import { STEP } from "../config";
+import { applyControl, CONTROL_ROWS } from "../controls";
 import ControlTile from "./ControlTile";
 
 type ControlPadProps = {
   color: Color;
   isOver: boolean;
   onMove: (color: Color) => void;
+  onPreview: (control: Control, on: boolean) => void;
 };
 
-export default function ControlPad({ color, isOver, onMove }: ControlPadProps) {
+export default function ControlPad({ color, isOver, onMove, onPreview }: ControlPadProps) {
   return (
     <div
       className="mx-auto grid w-full max-w-60 grid-cols-3 gap-4 [[inert]]:opacity-40"
@@ -25,23 +27,17 @@ export default function ControlPad({ color, isOver, onMove }: ControlPadProps) {
           {name}
         </h2>
       ))}
-      {[1, -1].flatMap((delta) =>
-        CHANNELS.map(({ channel, name }) => {
-          const amount = delta * STEP;
-          const nextColor = color.offsetChannel(channel, amount);
-
-          return (
-            <ControlTile
-              key={`${name}${delta}`}
-              color={nextColor}
-              label={`${delta > 0 ? "Increase" : "Decrease"} ${name}`}
-              onClick={onMove}
-            >
-              {delta > 0 ? "+" : "−"}
-            </ControlTile>
-          );
-        }),
-      )}
+      {CONTROL_ROWS.flat().map((control) => (
+        <ControlTile
+          key={`${control.name}${control.delta}`}
+          color={applyControl(color, control)}
+          label={`${control.delta > 0 ? "Increase" : "Decrease"} ${control.name}`}
+          onClick={onMove}
+          onPreview={(on) => onPreview(control, on)}
+        >
+          {control.delta > 0 ? "+" : "−"}
+        </ControlTile>
+      ))}
     </div>
   );
 }

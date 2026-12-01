@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import type { Color } from "./color";
 import type { GameMode } from "./game";
@@ -30,11 +30,15 @@ function App() {
     return () => document.removeEventListener("visibilitychange", rollOver);
   }, []);
 
-  const updateMoves = (update: (moves: Color[]) => Color[]) => {
-    setSessions((s) => ({ ...s, [mode]: { ...s[mode], moves: update(s[mode].moves) } }));
-  };
+  // Stable callbacks let the memoized Header and GameToolbar skip re-rendering on every move.
+  const updateMoves = useCallback(
+    (update: (moves: Color[]) => Color[]) => {
+      setSessions((s) => ({ ...s, [mode]: { ...s[mode], moves: update(s[mode].moves) } }));
+    },
+    [mode],
+  );
 
-  const newPuzzle = () => setSessions((s) => ({ ...s, free: start("free") }));
+  const newPuzzle = useCallback(() => setSessions((s) => ({ ...s, free: start("free") })), []);
 
   return (
     <div className="flex min-h-dvh flex-col items-center gap-4 p-4">

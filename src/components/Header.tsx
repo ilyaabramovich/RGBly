@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import type { GameMode } from "../game";
 
 type HeaderProps = {
@@ -10,7 +12,7 @@ const MODES: [GameMode, string][] = [
   ["free", "Free play"],
 ];
 
-export default function Header({ gameMode, onModeChange }: HeaderProps) {
+function Header({ gameMode, onModeChange }: HeaderProps) {
   return (
     <header className="flex w-full items-center justify-between gap-4">
       <h1 className="text-xl font-bold">RGBly</h1>
@@ -30,3 +32,5 @@ export default function Header({ gameMode, onModeChange }: HeaderProps) {
     </header>
   );
 }
+
+export default memo(Header);
