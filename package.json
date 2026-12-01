@@ -1,17 +1,17 @@
 {
-  "name": "rgble",
+  "name": "rgbly",
   "version": "0.0.0",
   "private": true,
   "description": "Arguably the best color guessing game",
   "homepage": "https://rgbly.app",
-  "bugs": "https://github.com/ilyaabramovich/RGBle/issues",
+  "bugs": "https://github.com/ilyaabramovich/RGBly/issues",
   "license": "MIT",
   "author": {
-    "name": "Your Name",
-    "email": "you@example.com",
-    "url": "https://example.com"
+    "name": "Ilya Abramovich",
+    "email": "ilyaabramovichwork@gmail.com",
+    "url": "https://ilyaabramovich.github.io"
   },
-  "repository": "github:ilyaabramovich/RGBle",
+  "repository": "github:ilyaabramovich/RGBly",
   "type": "module",
   "scripts": {
     "prepare": "husky",

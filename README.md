@@ -1,1 +1,1 @@
-# RGBle — arguably the best color guessing game
+# RGBly — arguably the best color guessing game

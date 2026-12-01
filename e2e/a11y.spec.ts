@@ -51,7 +51,7 @@ test("free play has no accessibility violations", async ({ page }) => {
 
 test("the page names itself once, at the top", async ({ page }) => {
   await expect(heading(page)).toHaveCount(1);
-  await expect(heading(page)).toHaveText("RGBle");
+  await expect(heading(page)).toHaveText("RGBly");
 });
 
 test("every control names the channel it moves", async ({ page }) => {
