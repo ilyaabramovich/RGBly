@@ -14,4 +14,12 @@ export default defineConfig({
       "unknown",
     ],
   },
+  overrides: [
+    {
+      files: ["**/*.jsonc"],
+      options: {
+        trailingComma: "none",
+      },
+    },
+  ],
 });
