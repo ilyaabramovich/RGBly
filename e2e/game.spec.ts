@@ -108,3 +108,16 @@ test("a daily left open past midnight turns over when the tab comes back", async
   await expect.poll(() => readColors(page)).not.toEqual(yesterday);
   await expect(button(page, "Daily")).toHaveAttribute("aria-pressed", "true");
 });
+
+test("hovering a control previews its color in the next slot without moving", async ({ page }) => {
+  const swatch = button(page, "Increase red");
+  const nextSlot = page.locator("[aria-current=step]");
+  const fill = () => nextSlot.evaluate((el) => getComputedStyle(el, "::after").backgroundColor);
+
+  await swatch.hover();
+  await expect.poll(fill).toBe(await swatch.evaluate((el) => getComputedStyle(el).backgroundColor));
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES);
+
+  await page.mouse.move(0, 0);
+  await expect.poll(fill).toBe("rgb(0, 0, 0)");
+});
