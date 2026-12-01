@@ -5,7 +5,7 @@ import { GAME_STATUS } from "../src/game";
 import {
   button,
   controlPad,
-  moveCounter,
+  emptySlots,
   playSomeMoves,
   playToLoss,
   playToWin,
@@ -21,7 +21,7 @@ test("wins the board when every move closes the gap to the target", async ({ pag
   await playToWin(page);
 
   await expect(status(page)).toHaveText(GAME_STATUS.won);
-  await expect(moveCounter(page)).toHaveText(`Moves: ${MAX_MOVES}/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(0);
   const finished = await readColors(page);
   expect(finished.current.equals(finished.target)).toBe(true);
 });
@@ -40,7 +40,7 @@ test("the controls stop taking moves once the game is over", async ({ page }) =>
   await expect(status(page)).toHaveText(GAME_STATUS.lost);
   await expect(controlPad(page)).toHaveAttribute("inert", "");
   await button(page, "Increase red").click({ force: true });
-  await expect(moveCounter(page)).toHaveText(`Moves: ${MAX_MOVES}/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(0);
 });
 
 test("undo takes one move off and reset takes them all", async ({ page }) => {
@@ -52,13 +52,13 @@ test("undo takes one move off and reset takes them all", async ({ page }) => {
   await expect(reset).toBeDisabled();
 
   await playSomeMoves(page, 3);
-  await expect(moveCounter(page)).toHaveText(`Moves: 3/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES - 3);
 
   await undo.click();
-  await expect(moveCounter(page)).toHaveText(`Moves: 2/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES - 2);
 
   await reset.click();
-  await expect(moveCounter(page)).toHaveText(`Moves: 0/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES);
   await expect(undo).toBeDisabled();
   expect(await readColors(page)).toEqual(start);
 });
@@ -73,11 +73,11 @@ test("free play leaves the daily, and daily brings back the same board and moves
 
   await button(page, "Free play").click();
   await expect(button(page, "Free play")).toHaveAttribute("aria-pressed", "true");
-  await expect(moveCounter(page)).toHaveText(`Moves: 0/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES);
 
   await button(page, "Daily").click();
   await expect(button(page, "Daily")).toHaveAttribute("aria-pressed", "true");
-  await expect(moveCounter(page)).toHaveText(`Moves: 3/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES - 3);
   expect((await readColors(page)).target).toEqual(dailyColors.target);
 });
 
@@ -90,10 +90,10 @@ test("new puzzle appears only in free play and deals a fresh board", async ({ pa
 
   await button(page, "Daily").click();
   await button(page, "Free play").click();
-  await expect(moveCounter(page)).toHaveText(`Moves: 2/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES - 2);
 
   await button(page, "New puzzle").click();
-  await expect(moveCounter(page)).toHaveText(`Moves: 0/${MAX_MOVES}`);
+  await expect(emptySlots(page)).toHaveCount(MAX_MOVES);
   expect(await readColors(page)).not.toEqual(first);
 });
 

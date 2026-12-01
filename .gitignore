@@ -33,3 +33,4 @@ playwright/.cache
 
 # Local scratch docs
 notes/
+.playwright-mcp/
