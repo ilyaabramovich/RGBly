@@ -1,16 +1,27 @@
 import { useEffect, useState } from "react";
 
+import type { Color } from "./color";
+import type { GameMode } from "./game";
+
 import Header from "./components/Header";
 import Puzzle from "./components/Puzzle";
+import { MAX_MOVES } from "./config";
 import { Game } from "./game";
 
+type Session = { game: Game; moves: Color[] };
+
+const start = (mode: GameMode): Session => ({ game: new Game(mode), moves: [] });
+
 function App() {
-  const [game, setGame] = useState<Game>(() => new Game("daily"));
+  const [mode, setMode] = useState<GameMode>("daily");
+  // One session per mode, so switching away and back keeps each board's moves.
+  const [sessions, setSessions] = useState(() => ({ daily: start("daily"), free: start("free") }));
+  const { game, moves } = sessions[mode];
 
   useEffect(() => {
     const rollOver = () => {
       if (document.visibilityState === "visible") {
-        setGame((game) => (game.isStale() ? new Game("daily") : game));
+        setSessions((s) => (s.daily.game.isStale() ? { ...s, daily: start("daily") } : s));
       }
     };
 
@@ -19,12 +30,29 @@ function App() {
     return () => document.removeEventListener("visibilitychange", rollOver);
   }, []);
 
+  const updateMoves = (update: (moves: Color[]) => Color[]) => {
+    setSessions((s) => ({ ...s, [mode]: { ...s[mode], moves: update(s[mode].moves) } }));
+  };
+
+  const newPuzzle = () => setSessions((s) => ({ ...s, free: start("free") }));
+
   return (
     <div className="flex min-h-dvh flex-col items-center gap-4 p-4">
-      <Header gameMode={game.mode} onModeChange={(mode) => setGame(new Game(mode))} />
+      <Header gameMode={mode} onModeChange={setMode} />
       <main className="flex w-full max-w-md flex-1">
-        <Puzzle key={game.id} initialColor={game.initialColor} targetColor={game.targetColor} />
+        <Puzzle
+          key={game.id}
+          initialColor={game.initialColor}
+          targetColor={game.targetColor}
+          moves={moves}
+          onMovesChange={updateMoves}
+          onNewPuzzle={mode === "free" ? newPuzzle : undefined}
+        />
       </main>
+      {/* Lives outside the keyed Puzzle so it persists and announces mode switches and new puzzles. */}
+      <p className="sr-only" aria-live="polite" data-testid="announcer">
+        {`Current color ${(moves.at(-1) ?? game.initialColor).describe()}. Target color ${game.targetColor.describe()}. ${MAX_MOVES - moves.length} moves left.`}
+      </p>
       <footer>
         <small>
           Made by <a href="https://github.com/ilyaabramovich">@ilyabramovich</a>
