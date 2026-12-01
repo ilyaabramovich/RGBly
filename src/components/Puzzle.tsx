@@ -1,3 +1,5 @@
+import { useCallback } from "react";
+
 import type { Color } from "../color";
 
 import { MAX_MOVES } from "../config";
@@ -32,13 +34,13 @@ export default function Puzzle({
     setMoves((moves) => (moves.length >= MAX_MOVES ? moves : [...moves, nextColor]));
   };
 
-  const handleUndo = () => {
+  const handleUndo = useCallback(() => {
     setMoves((moves) => moves.slice(0, -1));
-  };
+  }, [setMoves]);
 
-  const handleRestart = () => {
+  const handleRestart = useCallback(() => {
     setMoves(() => []);
-  };
+  }, [setMoves]);
 
   return (
     <div className="flex w-full flex-col gap-4">
@@ -49,7 +51,7 @@ export default function Puzzle({
       </GameBoard>
       {import.meta.env.DEV && <DebugOverlay colors={[currentColor, targetColor]} />}
       <GameToolbar
-        moveCount={moves.length}
+        canUndo={moves.length > 0}
         onUndo={handleUndo}
         onRestart={handleRestart}
         onNewPuzzle={onNewPuzzle}
